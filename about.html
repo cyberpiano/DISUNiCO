@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | DISUNiCOL & Consortium</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              royalblue: "#002D62",
+              gold: "#D4AF37",
+              goldhover: "#b5952f",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Merriweather", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Shared Styles for Nav Links (For Consistency) */
+      .nav-link {
+        position: relative;
+        color: #4b5563;
+        padding-bottom: 5px;
+        transition: color 0.3s ease;
+      }
+      .nav-link:hover {
+        color: #002d62;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #d4af37;
+        transition: width 0.3s ease-out;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .nav-link.active {
+        color: #002d62;
+        font-weight: 700;
+      }
+      .nav-link.active::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #d4af37;
+      }
+      .mobile-link {
+        display: block;
+        padding: 12px 24px;
+        color: #4b5563;
+        border-bottom: 1px solid #f3f4f6;
+        transition: background-color 0.2s;
+      }
+      .mobile-link:hover {
+        background-color: #f9fafb;
+        color: #002d62;
+      }
+      .mobile-link.active-mobile {
+        background-color: #e5e7eb;
+        color: #002d62;
+        font-weight: 700;
+      }
+
+      /* Page Header Background */
+      .page-header {
+        background-image: linear-gradient(
+            rgba(0, 45, 98, 0.9),
+            rgba(0, 45, 98, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: bottom;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-gray-700 bg-white flex flex-col min-h-screen">
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <a href="index.html" class="flex items-center gap-3">
+            <img
+              src="images/DISUNICOlogo.png"
+              alt="DISUNiCOL Logo"
+              class="w-12 h-12 object-contain"
+              onerror="this.src='https://via.placeholder.com/50x50/002D62/FFFFFF?text=Logo'"
+            />
+            <span class="font-bold text-xl text-royalblue"
+              >DISUNiCOL
+              <span class="text-gold font-bold">& Consortium</span></span
+            >
+          </a>
+
+          <div
+            class="hidden lg:flex space-x-6 items-center font-semibold text-base"
+          >
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About Us</a>
+            <a href="programs.html" class="nav-link">Programs</a>
+            <a href="admissions.html" class="nav-link">Admissions</a>
+            <a href="academics.html" class="nav-link">Academics</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="contact-us.html" class="nav-link">Contact Us</a>
+            <a
+              href="#"
+              class="px-6 py-2 bg-gold text-white rounded font-bold shadow-md hover:bg-goldhover transition duration-300 transform hover:-translate-y-0.5 ml-4"
+            >
+              <i class="fas fa-edit mr-2"></i>Apply Now
+            </a>
+          </div>
+
+          <div class="lg:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              class="text-royalblue focus:outline-none p-2"
+            >
+              <i class="fas fa-bars text-3xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full z-40"
+      >
+        <div class="py-4">
+          <a href="index.html" class="mobile-link">Home</a>
+          <a href="about.html" class="mobile-link active-mobile">About Us</a>
+          <a href="programs.html" class="mobile-link">Programs</a>
+          <a href="admissions.html" class="mobile-link">Admissions</a>
+          <a href="academics.html" class="mobile-link">Academics</a>
+          <a href="gallery.html" class="mobile-link">Gallery</a>
+          <a href="contact-us.html" class="mobile-link">Contact Us</a>
+          <div class="p-4 pt-6">
+            <a
+              href="#"
+              class="block text-center py-3 bg-gold text-white rounded font-bold hover:bg-goldhover transition duration-300"
+            >
+              <i class="fas fa-edit mr-2"></i> Apply Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <header class="page-header py-24 text-center text-white">
+      <div class="container mx-auto px-6">
+        <h1 class="text-4xl md:text-5xl font-bold font-serif mb-4">About Us</h1>
+        <div
+          class="flex justify-center items-center gap-2 text-sm text-blue-200"
+        >
+          <a href="index.html" class="hover:text-gold transition">Home</a>
+          <i class="fas fa-chevron-right text-xs"></i>
+          <span class="text-gold font-semibold">About Us</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-12 items-center">
+          <div class="lg:w-1/2">
+            <h4 class="text-gold font-bold uppercase tracking-widest mb-2">
+              Our Story
+            </h4>
+            <h2 class="text-3xl font-bold text-royalblue mb-6 font-serif">
+              Bridging the Gap in Higher Education
+            </h2>
+            <p class="text-gray-600 leading-relaxed mb-6 text-lg">
+              DISUNiCOL & Consortium was established to bridge the gap between
+              traditional higher education and global professional requirements.
+            </p>
+            <p class="text-gray-600 leading-relaxed mb-6">
+              With a
+              <span class="font-bold text-royalblue"
+                >hybrid-learning model</span
+              >
+              and strategic international pathways, the institution has grown
+              into a multi-campus and virtual learning hub. We support thousands
+              of learners preparing for globally recognized qualifications,
+              ensuring they are ready for the modern workforce.
+            </p>
+            <div class="flex gap-4">
+              <div class="border-l-4 border-gold pl-4">
+                <span class="block text-3xl font-bold text-royalblue">25+</span>
+                <span class="text-sm text-gray-500">Years Excellence</span>
+              </div>
+              <div class="border-l-4 border-gold pl-4">
+                <span class="block text-3xl font-bold text-royalblue"
+                  >100%</span
+                >
+                <span class="text-sm text-gray-500">Online & Hybrid</span>
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-1/2">
+            <div class="relative">
+              <div
+                class="absolute -bottom-4 -right-4 w-2/3 h-2/3 bg-gold/20 rounded-lg -z-10"
+              ></div>
+              <img
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Students Learning"
+                class="rounded-lg shadow-xl w-full"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div
+            class="bg-white p-10 rounded-xl shadow-lg border-t-4 border-royalblue hover:-translate-y-1 transition duration-300"
+          >
+            <div
+              class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-bullseye text-3xl text-royalblue"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-royalblue mb-4">Our Mission</h3>
+            <p class="text-gray-600 leading-relaxed">
+              To deliver innovative, accessible, and globally aligned
+              professional training that empowers individuals and strengthens
+              communities.
+            </p>
+          </div>
+
+          <div
+            class="bg-royalblue p-10 rounded-xl shadow-lg border-t-4 border-gold hover:-translate-y-1 transition duration-300 text-white"
+          >
+            <div
+              class="w-16 h-16 bg-blue-800 rounded-full flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-eye text-3xl text-gold"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-4">Our Vision</h3>
+            <p class="text-blue-100 leading-relaxed">
+              To become Africa’s leading hybrid university-collegiate
+              institution recognized for innovation, excellence, global
+              partnerships, and transformative education.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-royalblue mb-4">
+            Core Values
+          </h2>
+          <div class="w-24 h-1 bg-gold mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="text-center p-6 border border-gray-100 rounded-lg hover:shadow-lg transition"
+          >
+            <i class="fas fa-star text-4xl text-gold mb-4"></i>
+            <h4 class="text-xl font-bold text-royalblue mb-2">Excellence</h4>
+            <p class="text-gray-500 text-sm">
+              Upholding the highest standards in education and service.
+            </p>
+          </div>
+          <div
+            class="text-center p-6 border border-gray-100 rounded-lg hover:shadow-lg transition"
+          >
+            <i class="fas fa-lightbulb text-4xl text-gold mb-4"></i>
+            <h4 class="text-xl font-bold text-royalblue mb-2">Innovation</h4>
+            <p class="text-gray-500 text-sm">
+              Embracing new technologies and teaching methodologies.
+            </p>
+          </div>
+          <div
+            class="text-center p-6 border border-gray-100 rounded-lg hover:shadow-lg transition"
+          >
+            <i class="fas fa-hand-holding-heart text-4xl text-gold mb-4"></i>
+            <h4 class="text-xl font-bold text-royalblue mb-2">Integrity</h4>
+            <p class="text-gray-500 text-sm">
+              Operating with transparency, honesty, and ethics.
+            </p>
+          </div>
+          <div
+            class="text-center p-6 border border-gray-100 rounded-lg hover:shadow-lg transition"
+          >
+            <i class="fas fa-universal-access text-4xl text-gold mb-4"></i>
+            <h4 class="text-xl font-bold text-royalblue mb-2">Accessibility</h4>
+            <p class="text-gray-500 text-sm">
+              Making quality education available to all learners.
+            </p>
+          </div>
+          <div
+            class="text-center p-6 border border-gray-100 rounded-lg hover:shadow-lg transition"
+          >
+            <i class="fas fa-user-tie text-4xl text-gold mb-4"></i>
+            <h4 class="text-xl font-bold text-royalblue mb-2">
+              Professionalism
+            </h4>
+            <p class="text-gray-500 text-sm">
+              Cultivating a culture of respect and competence.
+            </p>
+          </div>
+          <div
+            class="text-center p-6 border border-gray-100 rounded-lg hover:shadow-lg transition"
+          >
+            <i class="fas fa-globe text-4xl text-gold mb-4"></i>
+            <h4 class="text-xl font-bold text-royalblue mb-2">
+              Global Mindset
+            </h4>
+            <p class="text-gray-500 text-sm">
+              Preparing students for international opportunities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-royalblue mb-4">
+            Leadership & Management
+          </h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Our institution is guided by a team of experienced professionals
+            committed to educational excellence.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white rounded-lg overflow-hidden shadow-md group">
+            <div class="h-64 bg-gray-200 overflow-hidden relative">
+              <img
+                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+              />
+              <div
+                class="absolute bottom-0 left-0 w-full bg-royalblue/90 p-2 text-center text-white text-xs opacity-0 group-hover:opacity-100 transition"
+              >
+                Connect on LinkedIn
+              </div>
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-royalblue">Name Placeholder</h4>
+              <p class="text-gold text-sm font-semibold uppercase mb-2">
+                President & CEO
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg overflow-hidden shadow-md group">
+            <div class="h-64 bg-gray-200 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+              />
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-royalblue">Name Placeholder</h4>
+              <p class="text-gold text-sm font-semibold uppercase mb-2">
+                Admin Head, Uni-Collegiate
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg overflow-hidden shadow-md group">
+            <div class="h-64 bg-gray-200 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+              />
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-royalblue">Name Placeholder</h4>
+              <p class="text-gold text-sm font-semibold uppercase mb-2">
+                Dir. Academic & Quality
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg overflow-hidden shadow-md group">
+            <div class="h-64 bg-gray-200 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+              />
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-royalblue">Name Placeholder</h4>
+              <p class="text-gold text-sm font-semibold uppercase mb-2">
+                Dir. Virtual Learning & ICT
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg overflow-hidden shadow-md group">
+            <div class="h-64 bg-gray-200 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+              />
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-royalblue">Name Placeholder</h4>
+              <p class="text-gold text-sm font-semibold uppercase mb-2">
+                Dir. Programs & Training
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg overflow-hidden shadow-md group">
+            <div class="h-64 bg-gray-200 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                class="w-full h-full object-cover group-hover:scale-105 transition"
+              />
+            </div>
+            <div class="p-6 text-center">
+              <h4 class="text-lg font-bold text-royalblue">Name Placeholder</h4>
+              <p class="text-gold text-sm font-semibold uppercase mb-2">
+                International Liaison
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-royalblue text-white relative">
+      <div
+        class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+      ></div>
+      <div class="container mx-auto px-6 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+          <div>
+            <h3 class="text-3xl font-bold text-gold mb-6">Campus Overview</h3>
+            <p class="text-blue-100 mb-6">
+              Experience a seamless blend of physical interactions and
+              cutting-edge virtual connectivity.
+            </p>
+
+            <div class="space-y-6">
+              <div class="bg-blue-900/50 p-4 rounded-lg border-l-4 border-gold">
+                <h4 class="font-bold text-lg mb-1">
+                  Virtual Learning Environment
+                </h4>
+                <p class="text-sm text-gray-300 mb-2">
+                  Interactive sessions via:
+                </p>
+                <div class="flex gap-4 text-xl">
+                  <i
+                    class="fab fa-google text-white hover:text-gold"
+                    title="Google Classroom"
+                  ></i>
+                  <i
+                    class="fab fa-linkedin text-white hover:text-gold"
+                    title="LinkedIn Live"
+                  ></i>
+                  <i
+                    class="fab fa-facebook text-white hover:text-gold"
+                    title="Facebook Live"
+                  ></i>
+                  <i
+                    class="fab fa-instagram text-white hover:text-gold"
+                    title="Instagram Live"
+                  ></i>
+                  <i
+                    class="fab fa-tiktok text-white hover:text-gold"
+                    title="TikTok Live"
+                  ></i>
+                </div>
+              </div>
+
+              <div class="bg-blue-900/50 p-4 rounded-lg border-l-4 border-gold">
+                <h4 class="font-bold text-lg mb-1">Physical Locations</h4>
+                <ul class="list-disc list-inside text-sm text-gray-300">
+                  <li>On-Campus Tutorial Centers</li>
+                  <li>Regional Learning & Exam Hubs</li>
+                  <li>Partner Institutions & Int. Learning Routes</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white text-gray-700 p-8 rounded-xl shadow-2xl">
+            <h3
+              class="text-2xl font-bold text-royalblue mb-4 flex items-center"
+            >
+              <i class="fas fa-certificate text-gold mr-3"></i> Accreditation
+            </h3>
+            <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+              DISUNiCOL operates under relevant educational compliance standards
+              and is actively pursuing international partnerships.
+            </p>
+            <hr class="border-gray-200 my-4" />
+            <h5 class="font-bold text-royalblue text-sm uppercase mb-3">
+              Alignment With:
+            </h5>
+            <ul class="space-y-2 text-sm">
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-2"></i> Global CPD
+                Frameworks
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-2"></i> International
+                Montessori Bodies
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-2"></i> Professional
+                Training Authorities
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="text-center mt-12">
+          <p class="text-xl mb-6">
+            Join a community dedicated to global excellence.
+          </p>
+          <a
+            href="#"
+            class="inline-block bg-gold text-royalblue font-bold py-3 px-8 rounded shadow-lg hover:bg-white transition duration-300"
+          >
+            Apply Now
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-white pt-16 pb-8 border-t-4 border-gold">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div class="md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="images/DISUNICOlogo.png"
+                alt="DISUNiCOL Logo"
+                class="w-12 h-12 object-contain"
+                onerror="this.src='https://via.placeholder.com/50x50/002D62/FFFFFF?text=Logo'"
+              />
+              <span class="font-bold text-lg text-royalblue"
+                >DISUNiCOL <span class="text-gold">& Consortium</span></span
+              >
+            </div>
+
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              Shaping globally competent educators and professionals through
+              innovative Hybrid-Montessori methodologies.
+            </p>
+            <div class="flex space-x-3">
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Quick Links
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Apply Now</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Portal
+                  Login</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Contact
+                  Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Our Programs
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Montessori Education</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Early Childhood</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Nursing Assistantship</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Educational Leadership</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Contact Us
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-600">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt text-gold mt-1 mr-3"></i>
+                <span>Main Campus,<br />Digital Education City</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-envelope text-gold mr-3"></i>
+                <a href="mailto:info@disunicol.edu" class="hover:text-royalblue"
+                  >info@disunicol.edu</a
+                >
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-phone text-gold mr-3"></i>
+                <span>+1 (555) 000-0000</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-8 text-center">
+          <p class="text-gray-500 text-sm">
+            &copy; 2025 DISUNiCOL & Consortium. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>

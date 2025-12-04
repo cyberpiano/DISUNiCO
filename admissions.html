@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admissions & Apply | DISUNiCOL & Consortium</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              royalblue: "#002D62",
+              gold: "#D4AF37",
+              goldhover: "#b5952f",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Merriweather", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Shared Styles for Nav Links (For Consistency) */
+      .nav-link {
+        position: relative;
+        color: #4b5563;
+        padding-bottom: 5px;
+        transition: color 0.3s ease;
+      }
+      .nav-link:hover {
+        color: #002d62;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #d4af37;
+        transition: width 0.3s ease-out;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .nav-link.active {
+        color: #002d62;
+        font-weight: 700;
+      }
+      .nav-link.active::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #d4af37;
+      }
+      .mobile-link {
+        display: block;
+        padding: 12px 24px;
+        color: #4b5563;
+        border-bottom: 1px solid #f3f4f6;
+        transition: background-color 0.2s;
+      }
+      .mobile-link:hover {
+        background-color: #f9fafb;
+        color: #002d62;
+      }
+      .mobile-link.active-mobile {
+        background-color: #e5e7eb;
+        color: #002d62;
+        font-weight: 700;
+      }
+
+      /* Page Header Background */
+      .page-header {
+        background-image: linear-gradient(
+            rgba(0, 45, 98, 0.9),
+            rgba(0, 45, 98, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: bottom;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-gray-700 bg-white flex flex-col min-h-screen">
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <a href="index.html" class="flex items-center gap-3">
+            <img
+              src="images/DISUNICOlogo.png"
+              alt="DISUNiCOL Logo"
+              class="w-12 h-12 object-contain"
+              onerror="this.src='https://via.placeholder.com/50x50/002D62/FFFFFF?text=Logo'"
+            />
+            <span class="font-bold text-xl text-royalblue"
+              >DISUNiCOL
+              <span class="text-gold font-bold">& Consortium</span></span
+            >
+          </a>
+
+          <div
+            class="hidden lg:flex space-x-6 items-center font-semibold text-base"
+          >
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="programs.html" class="nav-link">Programs</a>
+            <a href="admissions.html" class="nav-link active">Admissions</a>
+            <a href="academics.html" class="nav-link">Academics</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+            <a
+              href="#"
+              class="px-6 py-2 bg-gold text-white rounded font-bold shadow-md hover:bg-goldhover transition duration-300 transform hover:-translate-y-0.5 ml-4"
+            >
+              <i class="fas fa-edit mr-2"></i>Apply Now
+            </a>
+          </div>
+
+          <div class="lg:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              class="text-royalblue focus:outline-none p-2"
+            >
+              <i class="fas fa-bars text-3xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full z-40"
+      >
+        <div class="py-4">
+          <a href="index.html" class="mobile-link">Home</a>
+          <a href="about.html" class="mobile-link">About Us</a>
+          <a href="programs.html" class="mobile-link">Programs</a>
+          <a href="admissions.html" class="mobile-link active-mobile"
+            >Admissions</a
+          >
+          <a href="academics.html" class="mobile-link">Academics</a>
+          <a href="gallery.html" class="mobile-link">Gallery</a>
+          <a href="contact.html" class="mobile-link">Contact Us</a>
+          <div class="p-4 pt-6">
+            <a
+              href="#"
+              class="block text-center py-3 bg-gold text-white rounded font-bold hover:bg-goldhover transition duration-300"
+            >
+              <i class="fas fa-edit mr-2"></i> Apply Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <header class="page-header py-24 text-center text-white">
+      <div class="container mx-auto px-6">
+        <h1 class="text-4xl md:text-5xl font-bold font-serif mb-4">
+          Admissions & Enrollment
+        </h1>
+        <p class="text-lg text-gold">
+          Your journey to professional excellence starts here.
+        </p>
+      </div>
+    </header>
+
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div class="lg:col-span-2">
+            <h2
+              class="text-3xl font-bold text-royalblue mb-6 border-b-2 border-gold pb-2"
+            >
+              How to Apply (6 Easy Steps)
+            </h2>
+
+            <ol class="space-y-6 text-gray-700">
+              <li class="flex items-start">
+                <div
+                  class="w-8 h-8 flex items-center justify-center bg-gold text-white rounded-full font-bold mr-4 flex-shrink-0"
+                >
+                  1
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg text-royalblue">
+                    Fill out the Online Application Form
+                  </h3>
+                  <p class="text-sm">
+                    Complete all sections of the application page accurately.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div
+                  class="w-8 h-8 flex items-center justify-center bg-gold text-white rounded-full font-bold mr-4 flex-shrink-0"
+                >
+                  2
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg text-royalblue">
+                    Upload Required Documents
+                  </h3>
+                  <p class="text-sm">
+                    Ensure all supporting academic and identification documents
+                    are scanned clearly.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div
+                  class="w-8 h-8 flex items-center justify-center bg-gold text-white rounded-full font-bold mr-4 flex-shrink-0"
+                >
+                  3
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg text-royalblue">
+                    Pay Admission Processing Fee
+                  </h3>
+                  <p class="text-sm">
+                    Securely pay the non-refundable fee to process your
+                    application.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div
+                  class="w-8 h-8 flex items-center justify-center bg-gold text-white rounded-full font-bold mr-4 flex-shrink-0"
+                >
+                  4
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg text-royalblue">
+                    Receive Admission Letter
+                  </h3>
+                  <p class="text-sm">
+                    Wait for official communication confirming your acceptance
+                    into the program.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div
+                  class="w-8 h-8 flex items-center justify-center bg-gold text-white rounded-full font-bold mr-4 flex-shrink-0"
+                >
+                  5
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg text-royalblue">
+                    Register for Courses
+                  </h3>
+                  <p class="text-sm">
+                    Complete your course registration and pay the required
+                    tuition/fees.
+                  </p>
+                </div>
+              </li>
+              <li class="flex items-start">
+                <div
+                  class="w-8 h-8 flex items-center justify-center bg-gold text-white rounded-full font-bold mr-4 flex-shrink-0"
+                >
+                  6
+                </div>
+                <div>
+                  <h3 class="font-semibold text-lg text-royalblue">
+                    Begin Lectures
+                  </h3>
+                  <p class="text-sm">
+                    Start your professional training journey (online or at an
+                    on-campus center).
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="mt-10 text-center lg:text-left">
+              <a
+                href="#"
+                class="inline-block px-10 py-4 bg-royalblue text-white text-lg font-bold rounded-lg shadow-xl hover:bg-blue-900 transition duration-300"
+              >
+                Start Your Online Application &rarr;
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="lg:col-span-1 p-6 bg-gray-50 rounded-xl shadow-lg border-t-4 border-royalblue"
+          >
+            <h3
+              class="text-2xl font-bold text-royalblue mb-6 flex items-center"
+            >
+              <i class="fas fa-file-alt mr-3 text-gold"></i> Required Documents
+            </h3>
+            <ul class="space-y-4 text-gray-700">
+              <li class="flex items-start">
+                <i
+                  class="fas fa-check-circle text-gold mt-1 mr-3 flex-shrink-0"
+                ></i>
+                Completed application form
+              </li>
+              <li class="flex items-start">
+                <i
+                  class="fas fa-check-circle text-gold mt-1 mr-3 flex-shrink-0"
+                ></i>
+                Educational certificates (WASSCE, SHS, etc.)
+              </li>
+              <li class="flex items-start">
+                <i
+                  class="fas fa-check-circle text-gold mt-1 mr-3 flex-shrink-0"
+                ></i>
+                Recent Passport photo
+              </li>
+              <li class="flex items-start">
+                <i
+                  class="fas fa-check-circle text-gold mt-1 mr-3 flex-shrink-0"
+                ></i>
+                Valid National ID (Passport, Ghana Card, etc.)
+              </li>
+              <li class="flex items-start">
+                <i
+                  class="fas fa-check-circle text-gold mt-1 mr-3 flex-shrink-0"
+                ></i>
+                Proof of payment of admission fee
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-royalblue text-center mb-12">
+          Deadlines, Fees, and Financial Aid
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-gold">
+            <h3 class="text-xl font-bold text-royalblue mb-4 flex items-center">
+              <i class="fas fa-calendar-check mr-2 text-gold"></i> Admission
+              Calendar
+            </h3>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex justify-between">
+                <span class="font-semibold">Early Admission:</span>
+                <span class="text-royalblue font-bold">Sept. – Oct.</span>
+              </li>
+              <li class="flex justify-between">
+                <span class="font-semibold">Regular Admission:</span>
+                <span class="text-royalblue font-bold">Nov. – Jan.</span>
+              </li>
+              <li class="flex justify-between">
+                <span class="font-semibold">Late Admission:</span>
+                <span class="text-red-600 font-bold">February (Limited)</span>
+              </li>
+            </ul>
+            <p class="text-xs text-gray-500 mt-4 italic">
+              Note: Dates are subject to change based on academic year
+              schedules.
+            </p>
+          </div>
+
+          <div class="p-6 bg-white rounded-xl shadow-lg border-t-4 border-gold">
+            <h3 class="text-xl font-bold text-royalblue mb-4 flex items-center">
+              <i class="fas fa-money-check-dollar mr-2 text-gold"></i> Tuition &
+              Fees
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">
+              We offer affordable tuition with flexible payment options.
+            </p>
+            <table class="w-full text-left text-sm">
+              <tbody class="divide-y divide-gray-100">
+                <tr>
+                  <td class="py-2 font-semibold">Diploma Programs:</td>
+                  <td class="py-2 text-right text-royalblue font-bold">
+                    GHS ____
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-2 font-semibold">Executive Diplomas:</td>
+                  <td class="py-2 text-right text-royalblue font-bold">
+                    GHS ____
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-2 font-semibold">Registration Fee:</td>
+                  <td class="py-2 text-right text-royalblue">GHS ____</td>
+                </tr>
+                <tr>
+                  <td class="py-2 font-semibold">Exam Fees:</td>
+                  <td class="py-2 text-right text-royalblue">GHS ____</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="text-xs text-red-500 mt-4 font-semibold">
+              *(Please fill in the actual figures when available.)*
+            </p>
+          </div>
+
+          <div class="p-6 bg-royalblue rounded-xl shadow-xl text-white">
+            <h3 class="text-xl font-bold text-gold mb-4 flex items-center">
+              <i class="fas fa-gift mr-2"></i> Scholarships & Aid
+            </h3>
+            <p class="text-sm text-blue-100 mb-4">
+              Through the **DISC-Scholarship Initiative**, we offer support to
+              dedicated learners:
+            </p>
+            <ul class="space-y-3 text-sm text-blue-100">
+              <li class="flex items-start">
+                <i class="fas fa-star text-gold mt-1 mr-3 flex-shrink-0"></i>
+                Fully funded international degree pathways.
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-star text-gold mt-1 mr-3 flex-shrink-0"></i>
+                Partial scholarships for diploma programs.
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-star text-gold mt-1 mr-3 flex-shrink-0"></i>
+                Special support for teachers & nurses.
+              </li>
+            </ul>
+            <a
+              href="#"
+              class="mt-6 block w-full text-center py-2 bg-gold text-royalblue font-bold rounded hover:bg-white transition duration-300"
+            >
+              Explore Financial Aid Details
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 bg-white">
+      <div class="container mx-auto px-6">
+        <div
+          class="p-8 bg-gray-100 rounded-xl border-l-4 border-royalblue shadow-md"
+        >
+          <h3 class="text-2xl font-bold text-royalblue mb-4 flex items-center">
+            <i class="fas fa-id-card-clip mr-3 text-gold"></i> Online
+            Application Form Sections
+          </h3>
+          <p class="text-gray-600 mb-4">
+            The online application is structured for efficiency and completion
+            in one sitting:
+          </p>
+          <div
+            class="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm font-semibold text-gray-700"
+          >
+            <span class="flex items-center"
+              ><i class="fas fa-user mr-2 text-gold"></i> Personal
+              Information</span
+            >
+            <span class="flex items-center"
+              ><i class="fas fa-history mr-2 text-gold"></i> Academic
+              History</span
+            >
+            <span class="flex items-center"
+              ><i class="fas fa-list-check mr-2 text-gold"></i> Programs
+              Selection</span
+            >
+            <span class="flex items-center"
+              ><i class="fas fa-upload mr-2 text-gold"></i> Document
+              Upload</span
+            >
+            <span class="flex items-center"
+              ><i class="fas fa-paper-plane mr-2 text-gold"></i> Submit &
+              Confirmation</span
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="bg-white pt-16 pb-8 border-t-4 border-gold">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div class="md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="images/DISUNICOlogo.png"
+                alt="DISUNiCOL Logo"
+                class="w-12 h-12 object-contain"
+                onerror="this.src='https://via.placeholder.com/50x50/002D62/FFFFFF?text=Logo'"
+              />
+              <span class="font-bold text-lg text-royalblue"
+                >DISUNiCOL <span class="text-gold">& Consortium</span></span
+              >
+            </div>
+
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              Shaping globally competent educators and professionals through
+              innovative Hybrid-Montessori methodologies.
+            </p>
+            <div class="flex space-x-3">
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Quick Links
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Apply Now</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Portal
+                  Login</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Contact
+                  Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Our Programs
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Montessori Education</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Early Childhood</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Nursing Assistantship</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Educational Leadership</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Contact Us
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-600">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt text-gold mt-1 mr-3"></i>
+                <span>Main Campus,<br />Digital Education City</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-envelope text-gold mr-3"></i>
+                <a href="mailto:info@disunicol.edu" class="hover:text-royalblue"
+                  >info@disunicol.edu</a
+                >
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-phone text-gold mr-3"></i>
+                <span>+1 (555) 000-0000</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-8 text-center">
+          <p class="text-gray-500 text-sm">
+            &copy; 2025 DISUNiCOL & Consortium. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>

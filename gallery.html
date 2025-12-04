@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery & Media | DISUNiCOL & Consortium</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              royalblue: "#002D62",
+              gold: "#D4AF37",
+              goldhover: "#b5952f",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Merriweather", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Shared Styles for Nav Links (For Consistency) */
+      .nav-link {
+        position: relative;
+        color: #4b5563;
+        padding-bottom: 5px;
+        transition: color 0.3s ease;
+      }
+      .nav-link:hover {
+        color: #002d62;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #d4af37;
+        transition: width 0.3s ease-out;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+      .nav-link.active {
+        color: #002d62;
+        font-weight: 700;
+      }
+      .nav-link.active::after {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 3px;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #d4af37;
+      }
+      .mobile-link {
+        display: block;
+        padding: 12px 24px;
+        color: #4b5563;
+        border-bottom: 1px solid #f3f4f6;
+        transition: background-color 0.2s;
+      }
+      .mobile-link:hover {
+        background-color: #f9fafb;
+        color: #002d62;
+      }
+      .mobile-link.active-mobile {
+        background-color: #e5e7eb;
+        color: #002d62;
+        font-weight: 700;
+      }
+
+      /* Page Header Background */
+      .page-header {
+        background-image: linear-gradient(
+            rgba(0, 45, 98, 0.9),
+            rgba(0, 45, 98, 0.8)
+          ),
+          url("https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-gray-700 bg-white flex flex-col min-h-screen">
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <a href="index.html" class="flex items-center gap-3">
+            <img
+              src="images/DISUNICOlogo.png"
+              alt="DISUNiCOL Logo"
+              class="w-12 h-12 object-contain"
+              onerror="this.src='https://via.placeholder.com/50x50/002D62/FFFFFF?text=Logo'"
+            />
+            <span class="font-bold text-xl text-royalblue"
+              >DISUNiCOL
+              <span class="text-gold font-bold">& Consortium</span></span
+            >
+          </a>
+
+          <div
+            class="hidden lg:flex space-x-6 items-center font-semibold text-base"
+          >
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="programs.html" class="nav-link">Programs</a>
+            <a href="admissions.html" class="nav-link">Admissions</a>
+            <a href="academics.html" class="nav-link">Academics</a>
+            <a href="gallery.html" class="nav-link active">Gallery</a>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+            <a
+              href="#"
+              class="px-6 py-2 bg-gold text-white rounded font-bold shadow-md hover:bg-goldhover transition duration-300 transform hover:-translate-y-0.5 ml-4"
+            >
+              <i class="fas fa-edit mr-2"></i>Apply Now
+            </a>
+          </div>
+
+          <div class="lg:hidden flex items-center">
+            <button
+              id="mobile-menu-btn"
+              class="text-royalblue focus:outline-none p-2"
+            >
+              <i class="fas fa-bars text-3xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full z-40"
+      >
+        <div class="py-4">
+          <a href="index.html" class="mobile-link">Home</a>
+          <a href="about.html" class="mobile-link">About Us</a>
+          <a href="programs.html" class="mobile-link">Programs</a>
+          <a href="admissions.html" class="mobile-link">Admissions</a>
+          <a href="academics.html" class="mobile-link">Academics</a>
+          <a href="gallery.html" class="mobile-link active-mobile">Gallery</a>
+          <a href="contact.html" class="mobile-link">Contact Us</a>
+          <div class="p-4 pt-6">
+            <a
+              href="#"
+              class="block text-center py-3 bg-gold text-white rounded font-bold hover:bg-goldhover transition duration-300"
+            >
+              <i class="fas fa-edit mr-2"></i> Apply Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <header class="page-header py-24 text-center text-white">
+      <div class="container mx-auto px-6">
+        <h1 class="text-4xl md:text-5xl font-bold font-serif mb-4">
+          Gallery & Media Hub
+        </h1>
+        <p class="text-lg text-gold">
+          A visual journey through campus life, learning, and events.
+        </p>
+      </div>
+    </header>
+
+    <section class="py-20 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-royalblue mb-4 font-serif">
+            Campus & Learning Photos 📸
+          </h2>
+          <div class="w-16 h-1 bg-gold mx-auto"></div>
+        </div>
+
+        <div class="mb-10 flex flex-wrap justify-center gap-3">
+          <button
+            class="px-5 py-2 text-sm font-semibold bg-royalblue text-white rounded-full hover:bg-blue-900 transition shadow-md"
+          >
+            All Photos
+          </button>
+          <button
+            class="px-5 py-2 text-sm font-semibold border border-gold text-gold rounded-full hover:bg-gold hover:text-white transition"
+          >
+            Campus Life
+          </button>
+          <button
+            class="px-5 py-2 text-sm font-semibold border border-gold text-gold rounded-full hover:bg-gold hover:text-white transition"
+          >
+            Virtual Classes
+          </button>
+          <button
+            class="px-5 py-2 text-sm font-semibold border border-gold text-gold rounded-full hover:bg-gold hover:text-white transition"
+          >
+            Events
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div
+            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.02]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
+              alt="Campus Facilities"
+              class="w-full h-64 object-cover"
+            />
+            <div
+              class="p-3 text-xs bg-gray-50 text-center font-semibold text-royalblue"
+            >
+              Facilities & Campus Exterior
+            </div>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.02]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
+              alt="Physical Class"
+              class="w-full h-64 object-cover"
+            />
+            <div
+              class="p-3 text-xs bg-gray-50 text-center font-semibold text-royalblue"
+            >
+              On-Campus Tutorial Session
+            </div>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.02]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1551829621-3e0e71b2d3d9?auto=format&fit=crop&w=800&q=80"
+              alt="Virtual Class"
+              class="w-full h-64 object-cover"
+            />
+            <div
+              class="p-3 text-xs bg-gray-50 text-center font-semibold text-royalblue"
+            >
+              Online Learning Environment
+            </div>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.02]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1523050854805-95022e84122d?auto=format&fit=crop&w=800&q=80"
+              alt="Graduation"
+              class="w-full h-64 object-cover"
+            />
+            <div
+              class="p-3 text-xs bg-gray-50 text-center font-semibold text-royalblue"
+            >
+              Annual Graduation Ceremony
+            </div>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.02]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+              alt="Students Collaborating"
+              class="w-full h-64 object-cover"
+            />
+            <div
+              class="p-3 text-xs bg-gray-50 text-center font-semibold text-royalblue"
+            >
+              Student Collaboration
+            </div>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.02]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1521737711880-e3b97b1a20a9?auto=format&fit=crop&w=800&q=80"
+              alt="Hands-on Training"
+              class="w-full h-64 object-cover"
+            />
+            <div
+              class="p-3 text-xs bg-gray-50 text-center font-semibold text-royalblue"
+            >
+              Hands-on Skills Training
+            </div>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.02]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1521199793134-4b53147d7c67?auto=format&fit=crop&w=800&q=80"
+              alt="Montessori Materials"
+              class="w-full h-64 object-cover"
+            />
+            <div
+              class="p-3 text-xs bg-gray-50 text-center font-semibold text-royalblue"
+            >
+              Montessori Materials Showcase
+            </div>
+          </div>
+
+          <div
+            class="overflow-hidden rounded-lg shadow-md hover:shadow-xl transition duration-300 transform hover:scale-[1.02]"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1520698188057-3f30d074d2b2?auto=format&fit=crop&w=800&q=80"
+              alt="Administrative Center"
+              class="w-full h-64 object-cover"
+            />
+            <div
+              class="p-3 text-xs bg-gray-50 text-center font-semibold text-royalblue"
+            >
+              Administrative Hub
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-12">
+          <a
+            href="#"
+            class="inline-block border border-royalblue text-royalblue font-bold py-3 px-8 rounded hover:bg-royalblue hover:text-white transition duration-300"
+          >
+            Load More Photos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-royalblue mb-4 font-serif">
+            Media & Video Highlights ▶️
+          </h2>
+          <div class="w-16 h-1 bg-gold mx-auto"></div>
+          <p class="text-gray-600 mt-4">
+            Watch testimonials, teaching demonstrations, and program insights.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/VIDEO_ID_1"
+                title="Student Testimonial"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              >
+              </iframe>
+            </div>
+            <div class="p-4">
+              <h3 class="text-xl font-bold text-royalblue">
+                Student Testimonials
+              </h3>
+              <p class="text-sm text-gray-600">
+                Hear directly from our successful alumni and current students.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/VIDEO_ID_2"
+                title="Hybrid Teaching Demo"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              >
+              </iframe>
+            </div>
+            <div class="p-4">
+              <h3 class="text-xl font-bold text-royalblue">
+                Montana & Hybrid Teaching Demos
+              </h3>
+              <p class="text-sm text-gray-600">
+                See our innovative teaching methodologies in action.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 text-center mt-6">
+            <h4 class="text-2xl font-bold text-royalblue mb-4">
+              View All Media on Our Official Channels
+            </h4>
+            <a
+              href="#"
+              class="inline-flex items-center text-white bg-royalblue font-bold py-3 px-8 rounded shadow-lg hover:bg-gold hover:text-royalblue transition duration-300"
+            >
+              <i class="fab fa-youtube mr-3"></i> Visit Our YouTube Channel
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="bg-white pt-16 pb-8 border-t-4 border-gold">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div class="md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-3 mb-4">
+              <img
+                src="images/DISUNICOlogo.png"
+                alt="DISUNiCOL Logo"
+                class="w-12 h-12 object-contain"
+                onerror="this.src='https://via.placeholder.com/50x50/002D62/FFFFFF?text=Logo'"
+              />
+              <span class="font-bold text-lg text-royalblue"
+                >DISUNiCOL <span class="text-gold">& Consortium</span></span
+              >
+            </div>
+
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">
+              Shaping globally competent educators and professionals through
+              innovative Hybrid-Montessori methodologies.
+            </p>
+            <div class="flex space-x-3">
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="#"
+                class="w-8 h-8 rounded bg-royalblue text-white flex items-center justify-center hover:bg-gold transition"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Quick Links
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Apply Now</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Portal
+                  Login</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  ><i class="fas fa-angle-right mr-2 text-gold"></i>Contact
+                  Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Our Programs
+            </h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Montessori Education</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Early Childhood</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Nursing Assistantship</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-gold transition"
+                  >Educational Leadership</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-royalblue font-bold mb-4 uppercase text-xs tracking-wider"
+            >
+              Contact Us
+            </h3>
+            <ul class="space-y-3 text-sm text-gray-600">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt text-gold mt-1 mr-3"></i>
+                <span>Main Campus,<br />Digital Education City</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-envelope text-gold mr-3"></i>
+                <a href="mailto:info@disunicol.edu" class="hover:text-royalblue"
+                  >info@disunicol.edu</a
+                >
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-phone text-gold mr-3"></i>
+                <span>+1 (555) 000-0000</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-8 text-center">
+          <p class="text-gray-500 text-sm">
+            &copy; 2025 DISUNiCOL & Consortium. All Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("mobile-menu-btn");
+      const menu = document.getElementById("mobile-menu");
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>
